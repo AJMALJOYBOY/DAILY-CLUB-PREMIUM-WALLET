@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Club Admin - Premium Access</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom Ripple Effect */
+        .btn-ripple {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple-animation 600ms linear;
+            background-color: rgba(255, 255, 255, 0.4);
+            pointer-events: none;
+        }
+
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Smooth scrolling for table */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-gray-900 via-indigo-900 to-purple-900 p-4 md:p-8 font-sans text-white">
+
+    <div class="max-w-7xl mx-auto mb-8 flex items-center gap-4">
+        <div class="p-3 bg-gradient-to-tr from-yellow-400 to-yellow-600 rounded-xl shadow-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18v-2a2 2 0 00-2-2H5a2 2 0 00-2 2v2z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 17l-1-9 4 2 4-5 4 5 4-2-1 9H5z"
+                    fill="currentColor" class="text-yellow-200/50" />
+            </svg>
+        </div>
+        <div>
+            <h1 class="text-3xl font-bold tracking-wide">Daily Club Admin</h1>
+            <p class="text-sm text-gray-300 mt-1">Provision users, fund wallets, and grant Premium (Eligible: ≥ ₹2000
+                Credit)</p>
+        </div>
+    </div>
+
+    <div class="max-w-[1400px] mx-auto grid grid-cols-1 xl:grid-cols-3 gap-8 items-start">
+
+        <div
+            class="bg-white/10 backdrop-blur-xl rounded-3xl border border-white/20 shadow-[0_8px_32px_0_rgba(31,38,135,0.37)] p-6 xl:col-span-1 sticky top-8">
+            <h2 id="formTitle" class="text-xl font-semibold mb-6 flex items-center gap-2 border-b border-white/10 pb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-400" viewBox="0 0 20 20"
+                    fill="currentColor">
+                    <path
+                        d="M8 9a3 3 0 100-6 3 3 0 000 6zM8 11a6 6 0 016 6H2a6 6 0 016-6zM16 7a1 1 0 10-2 0v1h-1a1 1 0 100 2h1v1a1 1 0 102 0v-1h1a1 1 0 100-2h-1V7z" />
+                </svg>
+                Register New User
+            </h2>
+
+            <form id="addUserForm" class="flex flex-col gap-4">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm text-gray-300 mb-1">Unique ID (Max 6)</label>
+                        <input type="text" id="inputUid" required placeholder="e.g. 123456" maxlength="6"
+                            class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all font-mono uppercase">
+                    </div>
+                    <div>
+                        <label class="block text-sm text-gray-300 mb-1">Full Name (Alphabets)</label>
+                        <input type="text" id="inputName" required placeholder="e.g. John Doe"
+                            class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-4">
+                    <div>
+                        <label class="block text-sm text-gray-300 mb-1">Phone Number (10 Digits)</label>
+                        <div
+                            class="flex items-center bg-black/20 border border-white/10 rounded-xl px-4 focus-within:ring-2 focus-within:ring-blue-500 transition-all overflow-hidden">
+                            <span
+                                class="text-gray-400 font-mono font-bold pr-3 border-r border-white/10 mr-3 py-2.5">+91</span>
+                            <input type="text" inputmode="numeric" id="inputPhone" required placeholder="0000000000"
+                                maxlength="10"
+                                class="w-full bg-transparent text-white placeholder-gray-500 focus:outline-none py-2.5 tracking-widest">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm text-gray-300 mb-1">Email (Must be @gmail.com)</label>
+                        <input type="email" id="inputEmail" required pattern=".*@gmail\.com$"
+                            title="Email must end with @gmail.com" placeholder="user@gmail.com"
+                            class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all">
+                        <p id="emailError" class="text-red-400 text-xs mt-1 hidden">Must end with @gmail.com</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm text-gray-300 mb-1">Credit Amount</label>
+                        <input type="text" inputmode="numeric" id="inputCredit" required placeholder="0"
+                            class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-400 transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-sm text-gray-300 mb-1 flex justify-between">
+                            <span>Wallet Bal. (₹)</span>
+                            <span class="text-xs text-blue-400">Auto-fills</span>
+                        </label>
+                        <input type="text" inputmode="numeric" id="inputWallet" required placeholder="0"
+                            class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-400 transition-all">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm text-gray-300 mb-1">Set PIN</label>
+                    <input type="text" inputmode="numeric" id="inputPin" required placeholder="e.g. 1234" maxlength="6"
+                        class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all tracking-widest">
+                </div>
+
+                <div class="flex gap-3 mt-4">
+                    <button type="submit" id="submitBtn"
+                        class="flex-1 bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-400 hover:to-indigo-500 text-white font-semibold py-3 rounded-xl shadow-lg shadow-blue-500/30 transition-all active:scale-95 btn-ripple">
+                        Add User to System
+                    </button>
+                    <button type="button" id="cancelEditBtn" onclick="cancelEdit()"
+                        class="hidden px-6 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold py-3 rounded-xl transition-all active:scale-95">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div
+            class="bg-white/10 backdrop-blur-xl rounded-3xl border border-white/20 shadow-[0_8px_32px_0_rgba(31,38,135,0.37)] xl:col-span-2 flex flex-col h-full overflow-hidden">
+            <div class="p-6 border-b border-white/10 bg-white/5">
+                <h2 class="text-xl font-semibold flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-400" fill="none"
+                        viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    User Management Database
+                </h2>
+            </div>
+
+            <div class="overflow-x-auto custom-scrollbar p-6">
+                <table class="w-full text-left border-collapse min-w-[850px]">
+                    <thead>
+                        <tr class="border-b border-white/20 text-gray-300 text-xs tracking-wider uppercase">
+                            <th class="pb-4 px-4 font-medium">Identity</th>
+                            <th class="pb-4 px-4 font-medium">Contact</th>
+                            <th class="pb-4 px-4 font-medium">Finances</th>
+                            <th class="pb-4 px-4 font-medium text-center">Wallet Status</th>
+                            <th class="pb-4 px-4 font-medium text-center">PIN</th>
+                            <th class="pb-4 px-4 font-medium text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="user-table-body">
+                    </tbody>
+                </table>
+
+                <div id="emptyState" class="hidden flex-col items-center justify-center py-12 text-gray-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mb-3 opacity-50" fill="none"
+                        viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+                    </svg>
+                    <p>No users added yet. Add a user from the panel.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let users = [];
+        let editingUserId = null; // Tracks if we are currently editing a user
+
+        // ==========================================
+        // STRICT INPUT VALIDATION LOGIC
+        // ==========================================
+
+        document.getElementById('inputName').addEventListener('input', function () {
+            this.value = this.value.replace(/[^a-zA-Z\s]/g, '');
+        });
+
+        document.getElementById('inputPhone').addEventListener('input', function () {
+            this.value = this.value.replace(/\D/g, '').slice(0, 10);
+        });
+
+        document.getElementById('inputPin').addEventListener('input', function () {
+            this.value = this.value.replace(/\D/g, '');
+        });
+
+        const inputCredit = document.getElementById('inputCredit');
+        const inputWallet = document.getElementById('inputWallet');
+        let timeoutId;
+
+        inputCredit.addEventListener('input', function () {
+            this.value = this.value.replace(/\D/g, '');
+
+            // Only auto-fill if we are NOT in edit mode (don't overwrite manual edits unnecessarily)
+            if (editingUserId === null) {
+                clearTimeout(timeoutId);
+                timeoutId = setTimeout(() => {
+                    inputWallet.value = this.value;
+                    inputWallet.classList.add('ring-2', 'ring-blue-400');
+                    setTimeout(() => inputWallet.classList.remove('ring-2', 'ring-blue-400'), 300);
+                }, 100);
+            }
+        });
+
+        inputWallet.addEventListener('input', function () {
+            this.value = this.value.replace(/\D/g, '');
+        });
+
+        // Hide email error while user is correcting it
+        document.getElementById('inputEmail').addEventListener('input', function () {
+            this.classList.remove('border-red-500', 'ring-red-500');
+            document.getElementById('emailError').classList.add('hidden');
+        });
+
+        // ==========================================
+        // EDIT MODE LOGIC
+        // ==========================================
+
+        function editUser(id) {
+            const user = users.find(u => u.id === id);
+            if (!user) return;
+
+            editingUserId = id;
+
+            // Populate form fields
+            document.getElementById('inputUid').value = user.uid;
+            document.getElementById('inputName').value = user.name;
+            document.getElementById('inputPhone').value = user.phone.replace('+91 ', ''); // Strip +91 for the input
+            document.getElementById('inputEmail').value = user.email;
+            document.getElementById('inputCredit').value = user.creditAmount;
+            document.getElementById('inputWallet').value = user.walletBalance;
+            document.getElementById('inputPin').value = user.pin;
+
+            // Change Form UI to "Edit Mode"
+            document.getElementById('formTitle').innerHTML = `
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-purple-400" viewBox="0 0 20 20" fill="currentColor"><path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" /></svg>
+                Edit User Details
+            `;
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.innerText = 'Update User Details';
+            submitBtn.classList.replace('from-blue-500', 'from-purple-500');
+            submitBtn.classList.replace('to-indigo-600', 'to-purple-700');
+
+            document.getElementById('cancelEditBtn').classList.remove('hidden');
+
+            // Scroll up to form smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function cancelEdit() {
+            editingUserId = null;
+            document.getElementById('addUserForm').reset();
+
+            // Revert Form UI to "Add Mode"
+            document.getElementById('formTitle').innerHTML = `
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-400" viewBox="0 0 20 20" fill="currentColor"><path d="M8 9a3 3 0 100-6 3 3 0 000 6zM8 11a6 6 0 016 6H2a6 6 0 016-6zM16 7a1 1 0 10-2 0v1h-1a1 1 0 100 2h1v1a1 1 0 102 0v-1h1a1 1 0 100-2h-1V7z" /></svg>
+                Register New User
+            `;
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.innerText = 'Add User to System';
+            submitBtn.classList.replace('from-purple-500', 'from-blue-500');
+            submitBtn.classList.replace('to-purple-700', 'to-indigo-600');
+
+            document.getElementById('cancelEditBtn').classList.add('hidden');
+        }
+
+
+        // ==========================================
+        // FORM SUBMISSION & RENDERING LOGIC
+        // ==========================================
+
+        document.getElementById('addUserForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Final validation for Email
+            const emailInput = document.getElementById('inputEmail');
+            const emailError = document.getElementById('emailError');
+            if (!emailInput.value.toLowerCase().endsWith('@gmail.com')) {
+                emailInput.classList.add('border-red-500', 'ring-red-500');
+                emailError.classList.remove('hidden');
+                return;
+            } else {
+                emailInput.classList.remove('border-red-500', 'ring-red-500');
+                emailError.classList.add('hidden');
+            }
+
+            const creditVal = parseInt(document.getElementById('inputCredit').value) || 0;
+
+            if (editingUserId !== null) {
+                // UPDATE EXISTING USER
+                users = users.map(user => {
+                    if (user.id === editingUserId) {
+                        return {
+                            ...user,
+                            uid: document.getElementById('inputUid').value.toUpperCase(),
+                            name: document.getElementById('inputName').value,
+                            phone: '+91 ' + document.getElementById('inputPhone').value,
+                            email: emailInput.value.toLowerCase(),
+                            creditAmount: creditVal,
+                            walletBalance: parseInt(document.getElementById('inputWallet').value) || 0,
+                            pin: document.getElementById('inputPin').value,
+                            // Revoke premium automatically if credit drops below 2000 during edit
+                            isPremium: (creditVal < 2000) ? false : user.isPremium
+                        };
+                    }
+                    return user;
+                });
+                cancelEdit(); // Resets form and UI state automatically
+            } else {
+                // ADD NEW USER
+                const newUser = {
+                    id: Date.now(),
+                    uid: document.getElementById('inputUid').value.toUpperCase(),
+                    name: document.getElementById('inputName').value,
+                    phone: '+91 ' + document.getElementById('inputPhone').value,
+                    email: emailInput.value.toLowerCase(),
+                    creditAmount: creditVal,
+                    walletBalance: parseInt(document.getElementById('inputWallet').value) || 0,
+                    walletEnabled: false,
+                    pin: document.getElementById('inputPin').value,
+                    isPremium: false
+                };
+                users.unshift(newUser);
+                this.reset();
+            }
+
+            renderTable();
+        });
+
+
+        function renderTable() {
+            const tbody = document.getElementById('user-table-body');
+            const emptyState = document.getElementById('emptyState');
+            tbody.innerHTML = '';
+
+            if (users.length === 0) {
+                emptyState.style.display = 'flex';
+            } else {
+                emptyState.style.display = 'none';
+            }
+
+            users.forEach(user => {
+                const tr = document.createElement('tr');
+                tr.className = 'border-b border-white/5 hover:bg-white/5 transition-colors duration-200';
+
+                const toggleBg = user.walletEnabled ? 'bg-green-500' : 'bg-gray-500/50';
+                const toggleTranslate = user.walletEnabled ? 'translate-x-6' : 'translate-x-1';
+                const toggleText = user.walletEnabled ? 'Enabled' : 'Disabled';
+
+                let actionHTML = '';
+                if (user.isPremium) {
+                    actionHTML = `
+                        <span class="inline-flex items-center gap-1 text-yellow-400 bg-yellow-400/10 px-3 py-1.5 rounded-full text-sm font-medium border border-yellow-400/20 w-full justify-center">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                            Active
+                        </span>
+                    `;
+                } else {
+                    const isEligible = user.creditAmount >= 2000;
+                    const btnClass = isEligible
+                        ? 'bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-400 hover:to-yellow-500 text-gray-900 shadow-lg shadow-yellow-500/20 cursor-pointer btn-ripple'
+                        : 'bg-white/5 text-gray-500 cursor-not-allowed border border-white/10';
+
+                    actionHTML = `
+                        <button 
+                            onclick="grantPremium(${user.id})" 
+                            ${!isEligible ? 'disabled' : ''} 
+                            class="relative px-3 py-2 w-full rounded-xl text-xs font-bold uppercase tracking-wide transition-all active:scale-95 ${btnClass}"
+                        >
+                            Grant Premium
+                        </button>
+                    `;
+                }
+
+                tr.innerHTML = `
+                    <td class="py-4 px-4">
+                        <div class="font-bold text-gray-200 tracking-widest">${user.uid}</div>
+                        <div class="font-medium text-sm text-gray-400 capitalize">${user.name}</div>
+                    </td>
+                    <td class="py-4 px-4">
+                        <div class="text-sm text-gray-300 font-mono">${user.phone}</div>
+                        <div class="text-xs text-gray-500">${user.email}</div>
+                    </td>
+                    <td class="py-4 px-4">
+                        <div class="text-green-400 font-medium text-sm">Credit: ₹${user.creditAmount}</div>
+                        <div class="text-blue-300 font-bold text-sm mt-1">Wallet: ₹${user.walletBalance}</div>
+                    </td>
+                    <td class="py-4 px-4 text-center">
+                        <button onclick="toggleWallet(${user.id})" class="relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-300 focus:outline-none ${toggleBg}">
+                            <span class="inline-block h-4 w-4 transform rounded-full bg-white transition duration-300 ${toggleTranslate}"></span>
+                        </button>
+                        <span class="block text-xs mt-1 text-gray-400">${toggleText}</span>
+                    </td>
+                    <td class="py-4 px-4 text-center">
+                        <span class="bg-black/30 px-3 py-1 rounded-md tracking-widest font-mono border border-white/5 text-gray-300">${user.pin}</span>
+                    </td>
+                    <td class="py-4 px-4 text-center">
+                        <div class="flex flex-col gap-2 items-center">
+                            ${actionHTML}
+                            <button onclick="editUser(${user.id})" class="text-xs text-blue-400 hover:text-purple-400 transition-colors flex items-center gap-1 mt-1 font-medium">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor"><path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" /></svg>
+                                Edit Details
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            attachRippleEffect();
+        }
+
+        function toggleWallet(id) {
+            users = users.map(user => user.id === id ? { ...user, walletEnabled: !user.walletEnabled } : user);
+            renderTable();
+        }
+
+        function grantPremium(id) {
+            users = users.map(user => user.id === id ? { ...user, isPremium: true } : user);
+            renderTable();
+        }
+
+        function attachRippleEffect() {
+            const buttons = document.querySelectorAll('.btn-ripple');
+            buttons.forEach(button => {
+                button.addEventListener('click', function (e) {
+                    const x = e.clientX - e.target.getBoundingClientRect().left;
+                    const y = e.clientY - e.target.getBoundingClientRect().top;
+
+                    const ripples = document.createElement('span');
+                    ripples.style.left = `${x}px`;
+                    ripples.style.top = `${y}px`;
+                    ripples.classList.add('ripple');
+
+                    const diameter = Math.max(this.clientWidth, this.clientHeight);
+                    ripples.style.width = ripples.style.height = `${diameter}px`;
+                    ripples.style.marginLeft = ripples.style.marginTop = `${-diameter / 2}px`;
+
+                    this.appendChild(ripples);
+                    setTimeout(() => ripples.remove(), 600);
+                });
+            });
+        }
+
+        // Initial empty render
+        renderTable();
+    </script>
+</body>
+
+</html>
